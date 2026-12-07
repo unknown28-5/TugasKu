@@ -1,59 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TugasKu
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mahasiswa mencatat dan melacak tugas yang diberikan. Input tugas dari mata kuliah yang diberikan dosen,  deadline dan prioritas pengerjaannya. Tugas dapat dipantau untuk melihat mana yang sudah selesai, yang belum selesai, yang terlambat, dan yang diterima walau terlambat.
 
-## About Laravel
+- Nama: Allesandro Giovanny Suawa
+- NIM: 22210130
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Akun pengguna**: daftar, login, dan logout. Data tiap pengguna terpisah, tugas orang lain tidak dapat dibuka.
+- **Kelola tugas**: tambah, ubah, dan hapus tugas.
+  - Wajib: input mata kuliah, judul, deadline, prioritas.
+  - Opsional: input nama dosen, keterangan.
+- **Lampiran**: 1 dokumen (PDF/DOC/DOCX, maks. 5 MB) dan hingga 3 foto/screenshot (maks. 2 MB per foto) untuk mengingat isi tugas. File disimpan privat dan hanya bisa dibuka pemiliknya.
+- **Beranda**
+  - Kartu statistik: Total, Belum selesai, Terlambat, Selesai, Diterima.
+  - Tugas dikelompokkan per mata kuliah.
+  - Filter berdasarkan status, mata kuliah, dan deadline.
+- **Status tugas**
+  - Belum selesai (abu-abu), Terlambat (merah), Selesai (hijau).
+  - Diterima (kuning): tugas yang terlambat tetapi sudah diselesaikan.
+  - Tombol Selesai langsung di kartu tugas, bisa dibatalkan.
+- **Hitung mundur**: mulai 3 hari sebelum deadline, lalu hari dan jam, jam dan menit, hingga menit. Diperbarui otomatis per detik.
+- **Prioritas**: Tinggi (merah), Sedang (kuning), Rendah (biru).
+- **Daftar Tugas**: tabel semua tugas dengan filter prioritas.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+Laravel 12, Laravel Fortify, MySQL, Tailwind CSS 4, FlyonUI, Alpine.js, Vite.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Cara menjalankan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Syarat: PHP 8.2+, Composer, Node.js 20+, dan MySQL (misalnya lewat Laragon atau XAMPP).
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/USERNAME/TugasKu.git
+cd TugasKu
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+composer install
+npm install
 
-### Premium Partners
+copy .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Buat database kosong bernama `db_tugasku` di MySQL, lalu pastikan `.env` berisi:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_tugasku
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Lanjutkan:
 
-## Code of Conduct
+```bash
+php artisan migrate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Jalankan di dua terminal:
 
-## Security Vulnerabilities
+```bash
+npm run dev
+```
+```bash
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Buka `http://127.0.0.1:8000`, daftar akun baru, lalu mulai menambahkan tugas.
 
-## License
+## Struktur penting
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Lokasi | Isi |
+|---|---|
+| `app/Models/Assignment.php` | Model tugas: status, warna, dan logika terlambat/diterima |
+| `app/Http/Controllers/AssignmentController.php` | CRUD tugas, tombol selesai, lampiran |
+| `app/Http/Controllers/DashboardController.php` | Statistik, pengelompokan, dan filter beranda |
+| `resources/views/` | Tampilan (layout, beranda, form, detail tugas) |
+| `resources/js/app.js` | Hitung mundur dengan Alpine.js |
+| `routes/web.php` | Daftar route | 
