@@ -8,6 +8,10 @@ Aplikasi web untuk mahasiswa mencatat dan melacak tugas yang diberikan. Input tu
 ## Fitur
 
 - **Akun pengguna**: daftar, login, dan logout. Data tiap pengguna terpisah, tugas orang lain tidak dapat dibuka.
+    Akun 1, Email: admin@blog.test
+             Pass : password
+    Akun 2, Email : member@blog.test
+             Pass : password
 - **Kelola tugas**: tambah, ubah, dan hapus tugas.
   - Wajib: input mata kuliah, judul, deadline, prioritas.
   - Opsional: input nama dosen, keterangan.
