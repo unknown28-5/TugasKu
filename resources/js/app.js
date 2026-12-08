@@ -38,17 +38,65 @@ Alpine.data('countdown', (deadline) => ({
         }
 
         if (diff < 0) {
-            // lewat deadline
             this.label = `Terlambat ${text}`;
             this.level = 'badge-error';
         } else if (diff <= 3 * 86400000) {
-            // hitung mundur dimulai 3 hari sebelum deadline
             this.label = `Sisa ${text}`;
             this.level = diff <= 3 * 3600000 ? 'badge-error' : (diff <= 86400000 ? 'badge-warning' : 'badge-info');
         } else {
-            // masih lebih dari 3 hari: tidak ada hitung mundur
             this.label = '';
             this.level = 'badge-neutral';
+        }
+    },
+}));
+
+// Pratinjau lampiran: foto pertama dan halaman pertama dokumen (PDF)
+Alpine.data('taskPreview', () => ({
+    open: false,
+    task: {},
+    pdfState: 'idle', // idle | loading | ready | error
+    pdfPages: 0,
+
+    show(task) {
+        this.task = task;
+        this.pdfState = 'idle';
+        this.pdfPages = 0;
+        this.open = true;
+
+        if (task.document && task.isPdf) {
+            this.$nextTick(() => this.renderPdf(task.document));
+        }
+    },
+
+    close() {
+        this.open = false;
+    },
+
+    async renderPdf(url) {
+        this.pdfState = 'loading';
+
+        try {
+            const pdfjs = await import('pdfjs-dist');
+            const worker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default;
+            pdfjs.GlobalWorkerOptions.workerSrc = worker;
+
+            const pdf = await pdfjs.getDocument(url).promise;
+            this.pdfPages = pdf.numPages;
+
+            // Hanya halaman pertama yang digambar
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({ scale: 1.3 });
+
+            const canvas = this.$refs.pdfCanvas;
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+            this.pdfState = 'ready';
+        } catch (error) {
+            console.error(error);
+            this.pdfState = 'error';
         }
     },
 }));

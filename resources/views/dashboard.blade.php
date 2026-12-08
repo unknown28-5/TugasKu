@@ -3,6 +3,8 @@
 @section('title', 'Beranda')
 
 @section('content')
+<div x-data="taskPreview()">
+
     <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
             <h2 class="text-2xl font-extrabold">Halo, {{ auth()->user()->name }} 👋</h2>
@@ -24,6 +26,7 @@
         ];
     @endphp
 
+    <h3 class="mb-3 text-sm font-semibold tracking-wide text-base-content/50 uppercase">Statistik Tugas</h3>
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
         @foreach ($cards as [$label, $value, $key, $icon, $color])
             <a href="{{ route('dashboard', $key ? ['status' => $key] : []) }}"
@@ -82,7 +85,9 @@
                         <article class="card border-l-4 {{ $item->status_border_class }} {{ $item->is_done ? 'opacity-70' : '' }}">
                             <div class="card-body gap-3 p-5">
 
-                                <h4 class="font-bold {{ $item->is_done ? 'line-through' : '' }}">{{ $item->title }}</h4>
+                                <h4 class="font-bold {{ $item->is_done ? 'line-through' : '' }}">
+                                    <a href="{{ route('assignments.show', $item) }}" class="hover:text-primary">{{ $item->title }}</a>
+                                </h4>
 
                                 @if ($item->lecturer)
                                     <p class="flex items-center gap-1.5 text-xs text-base-content/60">
@@ -99,6 +104,15 @@
                                     {{ $item->deadline->translatedFormat('d M Y, H:i') }}
                                 </p>
 
+                                {{-- Lampiran + ikon mata --}}
+                                @if ($item->has_attachments)
+                                    <div class="flex items-center gap-1.5 text-xs text-base-content/60">
+                                        <x-icon name="paper-clip" class="size-4" />
+                                        <span>{{ $item->attachment_label }}</span>
+                                        <x-preview-button :assignment="$item" />
+                                    </div>
+                                @endif
+
                                 {{-- Status / hitung mundur --}}
                                 @if ($item->is_done)
                                     <div class="flex flex-wrap items-center gap-2">
@@ -112,31 +126,26 @@
                                     </div>
                                 @endif
 
-                                {{-- Baris bawah: prioritas di kiri, tombol di kanan --}}
+                                {{-- Baris bawah: prioritas di kiri, tombol selesai di kanan --}}
                                 <div class="mt-1 flex items-center justify-between gap-3 border-t border-base-content/10 pt-3">
                                     <span class="flex items-center gap-1.5 text-xs text-base-content/60" title="Prioritas {{ ucfirst($item->priority) }}">
                                         <span class="size-2.5 rounded-full {{ $item->priority_dot_class }}"></span>
                                         Prioritas {{ ucfirst($item->priority) }}
                                     </span>
 
-                                    <div class="flex items-center gap-1">
-                                        <a href="{{ route('assignments.edit', $item) }}" class="btn btn-text btn-sm text-warning">
-                                            <x-icon name="pencil" class="size-4" /> Edit
-                                        </a>
-                                        <form method="POST" action="{{ route('assignments.toggle', $item) }}">
-                                            @csrf
-                                            @method('PATCH')
-                                            @if ($item->is_done)
-                                                <button type="submit" class="btn btn-soft btn-sm">
-                                                    <x-icon name="x-mark" class="size-4" /> Batal
-                                                </button>
-                                            @else
-                                                <button type="submit" class="btn btn-success btn-sm">
-                                                    <x-icon name="check-circle" class="size-4" /> Selesai
-                                                </button>
-                                            @endif
-                                        </form>
-                                    </div>
+                                    <form method="POST" action="{{ route('assignments.toggle', $item) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        @if ($item->is_done)
+                                            <button type="submit" class="btn btn-soft btn-sm">
+                                                <x-icon name="x-mark" class="size-4" /> Batal
+                                            </button>
+                                        @else
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                <x-icon name="check-circle" class="size-4" /> Selesai
+                                            </button>
+                                        @endif
+                                    </form>
                                 </div>
                             </div>
                         </article>
@@ -153,4 +162,7 @@
             </div>
         @endforelse
     </div>
+
+    <x-task-preview />
+</div>
 @endsection

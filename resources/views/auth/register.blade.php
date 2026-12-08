@@ -1,16 +1,17 @@
 @extends('layouts.guest')
 
 @section('title', 'Daftar')
-@section('subtitle', 'Buat akun untuk mulai mencatat tugas')
+@section('heading', 'Buat akun baru')
+@section('subtitle', 'Mulai catat tugas kuliahmu')
 
 @section('content')
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
 
         <div>
-            <label for="name" class="label-text font-semibold">Nama</label>
+            <label for="name" class="label-text font-semibold">Username</label>
             <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus
-                   class="input @error('name') is-invalid @enderror" placeholder="Nama lengkap">
+                   class="input @error('name') is-invalid @enderror" placeholder="Nama Panggilan">
             @error('name') <span class="helper-text text-error">{{ $message }}</span> @enderror
         </div>
 
@@ -40,11 +41,11 @@
                    class="input" placeholder="Ketik ulang password">
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block btn-lg">Daftar</button>
+        <button type="submit" class="btn btn-primary btn-block">Daftar</button>
     </form>
 @endsection
 
 @section('footer')
     Sudah punya akun?
-    <a href="{{ route('login') }}" class="font-semibold underline hover:text-white">Masuk</a>
+    <a href="{{ route('login') }}" class="font-semibold text-primary hover:underline">Masuk</a>
 @endsection

@@ -3,10 +3,12 @@
 @section('title', 'Daftar Tugas')
 
 @section('content')
+<div x-data="taskPreview()">
+
     <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
             <h2 class="text-2xl font-extrabold">Daftar Tugas</h2>
-            <p class="text-sm text-base-content/60">Semua tugasmu, yang paling dekat deadline ada di atas.</p>
+            <p class="text-sm text-base-content/60">Kelola semua tugasmu: lihat lampiran, ubah, atau hapus.</p>
         </div>
         <a href="{{ route('assignments.create') }}" class="btn btn-primary">
             <x-icon name="plus" class="size-5" /> Tambah Tugas
@@ -36,6 +38,7 @@
                         <th>Deadline</th>
                         <th>Prioritas</th>
                         <th>Status</th>
+                        <th>Lampiran</th>
                         <th class="text-right">Aksi</th>
                     </tr>
                 </thead>
@@ -43,7 +46,7 @@
                     @forelse ($assignments as $assignment)
                         <tr class="row-hover {{ $assignment->is_done ? 'opacity-60' : '' }}">
                             <td>
-                                <p class="font-semibold {{ $assignment->is_done ? 'line-through' : '' }}">{{ $assignment->title }}</p>
+                                <a href="{{ route('assignments.show', $assignment) }}" class="font-semibold hover:text-primary {{ $assignment->is_done ? 'line-through' : '' }}">{{ $assignment->title }}</a>
                                 <p class="text-xs text-base-content/60">
                                     {{ $assignment->course_name }}@if ($assignment->lecturer) · {{ $assignment->lecturer }}@endif
                                 </p>
@@ -52,9 +55,20 @@
                             <td><span class="badge badge-soft {{ $assignment->priority_class }}">{{ ucfirst($assignment->priority) }}</span></td>
                             <td>
                                 <span class="badge badge-soft {{ $assignment->status_class }}"
-                                    @if ($assignment->is_late_accepted) title="Dikumpulkan setelah deadline" @endif>
+                                      @if ($assignment->is_late_accepted) title="Dikumpulkan setelah deadline" @endif>
                                     {{ $assignment->status_label }}
                                 </span>
+                            </td>
+                            <td class="whitespace-nowrap">
+                                @if ($assignment->has_attachments)
+                                    <div class="flex items-center gap-1.5 text-xs text-base-content/60">
+                                        <x-icon name="paper-clip" class="size-4" />
+                                        <span>{{ $assignment->attachment_label }}</span>
+                                        <x-preview-button :assignment="$assignment" />
+                                    </div>
+                                @else
+                                    <span class="text-base-content/30">-</span>
+                                @endif
                             </td>
                             <td class="text-right whitespace-nowrap">
                                 <form method="POST" action="{{ route('assignments.toggle', $assignment) }}" class="inline">
@@ -78,7 +92,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-12 text-center text-base-content/60">Belum ada tugas. Klik "Tambah Tugas" untuk memulai.</td>
+                            <td colspan="6" class="py-12 text-center text-base-content/60">Belum ada tugas. Klik "Tambah Tugas" untuk memulai.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -87,4 +101,7 @@
     </div>
 
     <div class="mt-6">{{ $assignments->links() }}</div>
+
+    <x-task-preview />
+</div>
 @endsection

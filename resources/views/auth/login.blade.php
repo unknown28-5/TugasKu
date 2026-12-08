@@ -1,6 +1,7 @@
 @extends('layouts.guest')
 
 @section('title', 'Masuk')
+@section('heading', 'Selamat datang kembali')
 @section('subtitle', 'Masuk untuk melihat tugasmu')
 
 @section('content')
@@ -41,11 +42,11 @@
             <span class="label-text">Ingat saya</span>
         </label>
 
-        <button type="submit" class="btn btn-primary btn-block btn-lg">Masuk</button>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
     </form>
 @endsection
 
 @section('footer')
     Belum punya akun?
-    <a href="{{ route('register') }}" class="font-semibold underline hover:text-white">Daftar sekarang</a>
+    <a href="{{ route('register') }}" class="font-semibold text-primary hover:underline">Daftar sekarang</a>
 @endsection

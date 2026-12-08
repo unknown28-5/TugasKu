@@ -16,6 +16,7 @@
     },
     "dependencies": {
         "alpinejs": "^3.17.6",
-        "flyonui": "^2.4.1"
+        "flyonui": "^2.4.1",
+        "pdfjs-dist": "^4.10.38"
     }
 }

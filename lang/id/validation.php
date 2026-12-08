@@ -5,6 +5,10 @@ return [
     'string' => ':attribute harus berupa teks.',
     'email' => ':attribute harus berupa alamat email yang valid.',
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Password saat ini salah.',
+    'uploaded' => ':attribute gagal diunggah. Ukuran file mungkin melebihi batas server.',
+    'array' => ':attribute harus berupa daftar.',
+    'boolean' => ':attribute harus bernilai benar atau salah.',
     'date' => ':attribute bukan tanggal yang valid.',
     'in' => ':attribute yang dipilih tidak valid.',
     'file' => ':attribute harus berupa file.',
@@ -21,9 +25,10 @@ return [
     ],
 
     'attributes' => [
-        'name' => 'Nama',
+        'name' => 'Nama panggilan',
         'email' => 'Email',
         'password' => 'Password',
+        'current_password' => 'Password saat ini',
         'course_name' => 'Mata kuliah',
         'title' => 'Judul tugas',
         'deadline' => 'Deadline',

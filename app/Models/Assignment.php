@@ -110,4 +110,47 @@ class Assignment extends Model
             default => 'bg-info text-info-content',
         };
     }
+
+    // Apakah dokumen lampiran berformat PDF (hanya PDF yang bisa dipratinjau)
+    public function getDocumentIsPdfAttribute(): bool
+    {
+        return $this->document_name !== null
+            && strtolower(pathinfo($this->document_name, PATHINFO_EXTENSION)) === 'pdf';
+    }
+
+        public function getHasAttachmentsAttribute(): bool
+    {
+        return $this->document_path !== null || ! empty($this->images);
+    }
+
+    // Contoh hasil: "Dokumen · 2 foto"
+    public function getAttachmentLabelAttribute(): string
+    {
+        $parts = [];
+
+        if ($this->document_path) {
+            $parts[] = 'Dokumen';
+        }
+
+        if (! empty($this->images)) {
+            $parts[] = count($this->images) . ' foto';
+        }
+
+        return implode(' · ', $parts);
+    }
+
+    // Data untuk jendela pratinjau
+    public function getPreviewDataAttribute(): array
+    {
+        return [
+            'title' => $this->title,
+            'course' => $this->course_name,
+            'image' => ! empty($this->images) ? route('assignments.image', [$this, 0]) : null,
+            'imageCount' => count($this->images ?? []),
+            'document' => $this->document_path ? route('assignments.document', $this) : null,
+            'documentName' => $this->document_name,
+            'isPdf' => $this->document_is_pdf,
+            'detail' => route('assignments.show', $this),
+        ];
+    }
 }
