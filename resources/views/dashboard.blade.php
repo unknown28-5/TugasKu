@@ -85,9 +85,14 @@
                         <article class="card border-l-4 {{ $item->status_border_class }} {{ $item->is_done ? 'opacity-70' : '' }}">
                             <div class="card-body gap-3 p-5">
 
-                                <h4 class="font-bold {{ $item->is_done ? 'line-through' : '' }}">
-                                    <a href="{{ route('assignments.show', $item) }}" class="hover:text-primary">{{ $item->title }}</a>
-                                </h4>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-bold {{ $item->is_done ? 'line-through' : '' }}">
+                                        <a href="{{ route('assignments.show', $item) }}" class="hover:text-primary">{{ $item->title }}</a>
+                                    </h4>
+                                    <div class="-mt-1 -mr-2 shrink-0">
+                                        <x-detail-button :assignment="$item" :below="true" />
+                                    </div>
+                                </div>
 
                                 @if ($item->lecturer)
                                     <p class="flex items-center gap-1.5 text-xs text-base-content/60">

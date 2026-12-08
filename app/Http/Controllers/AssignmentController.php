@@ -33,7 +33,7 @@ class AssignmentController extends Controller
             'description' => 'nullable|string|max:2000',
             'document' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
             'images' => 'nullable|array|max:3',
-            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:6144',
             'remove_images' => 'nullable|array',
             'remove_document' => 'nullable|boolean',
         ];
@@ -128,11 +128,18 @@ class AssignmentController extends Controller
             ->with('success', 'Tugas berhasil ditambahkan.');
     }
 
-    public function show(Assignment $assignment)
+    public function show(Request $request, Assignment $assignment)
     {
         $this->authorizeOwner($assignment);
 
-        return view('assignments.show', compact('assignment'));
+        // Tombol Kembali mengarah ke halaman asal (Beranda atau Daftar Tugas).
+        // Kalau tidak jelas asalnya (dibuka langsung, direfresh, atau dari luar aplikasi), pakai Beranda.
+        $previous = url()->previous();
+        $back = ($previous !== $request->fullUrl() && str_starts_with($previous, url('/')))
+            ? $previous
+            : route('dashboard');
+
+        return view('assignments.show', compact('assignment', 'back'));
     }
 
     public function edit(Request $request, Assignment $assignment)

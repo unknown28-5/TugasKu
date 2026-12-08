@@ -37,5 +37,14 @@ return [
         'description' => 'Keterangan',
         'document' => 'Dokumen',
         'images' => 'Foto',
+            'custom' => 
+        [
+        'images.*' => [
+            'max' => 'Setiap foto maksimal 6 MB.',
+        ],
+        'document' => [
+            'max' => 'Dokumen maksimal 5 MB.',
+        ],
+        ],
     ],
 ];

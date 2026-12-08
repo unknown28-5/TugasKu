@@ -71,6 +71,7 @@
                                 @endif
                             </td>
                             <td class="text-right whitespace-nowrap">
+                                <x-detail-button :assignment="$assignment" />
                                 <form method="POST" action="{{ route('assignments.toggle', $assignment) }}" class="inline">
                                     @csrf
                                     @method('PATCH')

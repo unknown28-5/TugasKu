@@ -116,7 +116,7 @@
 
             <input id="images" type="file" name="images[]" accept="image/*" multiple
                    class="input @error('images') is-invalid @enderror">
-            <span class="helper-text">JPG, PNG, atau WEBP. Maksimal 2 MB per foto, total 3 foto.</span>
+            <span class="helper-text">JPG, PNG, atau WEBP. Maksimal 6 MB per foto, total 3 foto.</span>
             @error('images') <span class="helper-text text-error">{{ $message }}</span> @enderror
             @foreach ($errors->get('images.*') as $messages)
                 @foreach ($messages as $message)

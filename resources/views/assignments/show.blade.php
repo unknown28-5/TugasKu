@@ -93,7 +93,7 @@
                 <a href="{{ route('assignments.edit', $assignment) }}" class="btn btn-warning btn-soft">
                     <x-icon name="pencil" class="size-4" /> Edit
                 </a>
-                <a href="{{ route('dashboard') }}" class="btn btn-text">Kembali</a>
+                <a href="{{ $back }}" class="btn btn-text">Kembali</a>
             </div>
         </div>
     </div>
